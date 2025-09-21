@@ -59,8 +59,14 @@ export default class LinkedList {
     let currentNode = this.listHead;
     let prev = null;
     while (currentNode.next != null) {
+      console.log("yes??");
       prev = currentNode;
       currentNode = currentNode.next;
+    }
+    if (prev === null) {
+      prev = currentNode;
+      this.listHead = null;
+      return prev;
     }
     prev.next = null;
     return currentNode;
